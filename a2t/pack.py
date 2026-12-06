@@ -37,6 +37,24 @@ targets and a style guide in the project, then `a2t pack --lang <code>`.
 from __future__ import annotations
 
 
+
+LICENSE_URLS = {
+    "CC-BY-SA-4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+}
+
+def _license_text(authors, license_id) -> str:
+    if not authors and not license_id:
+        return ""
+    lines = ["", "AUTHORS / URHEBER: " + (", ".join(authors) if authors else "-")]
+    if license_id:
+        lines += ["LICENSE / LIZENZ: " + license_id + " (the translation only / nur die Übersetzung;",
+                  "the game, its original text and its trademarks belong to their owners)"]
+        if license_id in LICENSE_URLS:
+            lines.append(LICENSE_URLS[license_id])
+    return "\n".join(lines) + "\n"
+
 NOTICE_SHORT = ("No game data: this pack holds only the translation and instructions for changing "
                 "the original files. The game's own bytes come from the player's own disc.")
 
@@ -219,11 +237,14 @@ def build_pack(prj, game: str, lang: str, enc: dict[str, bytes], out: Path,
     }
     if movie_count:
         manifest["movies"] = {"file": "movies.json", "count": movie_count}
+    if lc.get("license"):
+        manifest["license"] = lc["license"]
     manifest["notice"] = NOTICE_SHORT
     (out / "language.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
     (out / "README.txt").write_text(NOTICE_README.format(
         title=manifest["title"], name=manifest["name"], lang=lang, disc=manifest["disc"] or "?",
-        version=manifest["version"]))
+        version=manifest["version"])
+        + _license_text(manifest.get("authors"), manifest.get("license")))
     log(f"{out}: {len(manifest['files'])} archive files, {len(manifest['programs'])} program "
         f"files, {len(strings)} program strings, {lit_total} new bytes in the patches"
         + (f", {movie_count} movie subtitle cues" if movie_count else "")

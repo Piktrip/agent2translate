@@ -174,3 +174,10 @@ Sechs Textquellen, jede Einheit trägt ihre Quelle (`src`) und ihr Fenster (`box
   place gepatcht (Größe bleibt gleich).
 - `--strip-debug` beim Bauen leert reine Debug-Strings und schafft so Platz in knappen
   Skriptdateien (z. B. SCE03003D: 12,5 KB → 20,5 KB frei).
+
+## Lizenz
+
+agent2translate steht unter der **GNU General Public License v3.0 oder später**
+(`GPL-3.0-or-later`, siehe `LICENSE`), wie die PC-Ports. Das gilt für das Werkzeug, nicht für
+Spiele oder deren Daten: Xenosaga, sein Text und seine Marken gehören ihren Rechteinhabern,
+und nichts davon ist in diesem Repository.
