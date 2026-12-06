@@ -11,6 +11,7 @@ script can be stopped and started again at any time.
 
     bin/a2t-codex --project ../xenosaga-translations --lang de --workers 3 [--dry-run]
     bin/a2t-codex --project ../xenosaga-translations --status
+    bin/a2t-codex --review draft --workers 3     # proofread every draft line
 
 Logs, final reports and the agents' notes (glossary proposals, open
 questions): <project>/work/codex_runs/.
@@ -35,30 +36,30 @@ from a2t.project import Project  # noqa: E402
 CODEX = os.environ.get("CODEX", os.path.expanduser("~/.local/share/pnpm/bin/codex"))
 
 PROMPT = """You are translating the video game {title} into {lang_name} with the tool a2t.
-Work in this folder (the a2t project folder). The command is ../../bin/a2t.
+Work in this folder (the a2t project folder). The command is {a2t}.
 
-First read, in this order: ../../AGENTS.md (the workflow and rules), {style} (style guide:
+First read, in this order: {agents} (the workflow and rules), {style} (style guide:
 forms of address, character voices, typography, decisions), the character profiles in
 research/figuren-hauptcast.md and research/figuren-nebencast.md, and skim
-`../../bin/a2t glossary list --lang {lang}`. Terms with status fixed are mandatory; use the
+`{a2t} glossary list --lang {lang}`. Terms with status fixed are mandatory; use the
 proposed ones too unless they clearly do not fit, then say so in your notes.
 
 Your job: translate these buckets completely, one after the other, in this order:
 {buckets}
 
-For each bucket repeat until `../../bin/a2t next --lang {lang} --file <bucket> --count 40 --name {job}`
+For each bucket repeat until `{a2t} next --lang {lang} --file <bucket> --count 40 --name {job}`
 prints "nothing to do for this selection":
   1. Open the batch file it prints, fill every "target" (read context_before, speaker, box,
      max_bytes, glossary of each item; the "boxes" section explains the windows).
-  2. `../../bin/a2t check <batch>`: fix every error, take the warnings seriously (line count,
+  2. `{a2t} check <batch>`: fix every error, take the warnings seriously (line count,
      width, glossary, control codes).
-  3. `../../bin/a2t apply <batch> --by {by}`.
+  3. `{a2t} apply <batch> --by {by}`.
 If a line still has errors after three honest attempts (for example a name that cannot be
 shortened enough for its byte budget), leave its target empty, write it with the reason into
 your notes file and move on; when `next` only returns such lines, the bucket is finished.
 
 Consistency: before translating a recurring term, name or phrase, run
-`../../bin/a2t find "<English>" --target` to see how it was translated so far, and follow it.
+`{a2t} find "<English>" --target` to see how it was translated so far, and follow it.
 Other agents translate other buckets at the same time.
 
 Rules:
@@ -70,6 +71,55 @@ Rules:
 
 When all buckets are done, reply with a short report in German: buckets done, number of
 lines, skipped lines, proposals, anything the user should decide.
+"""
+
+
+REVIEW_PROMPT = """You are proofreading the {lang_name} translation of the video game {title}
+with the tool a2t. Work in this folder (the a2t project folder). The command is {a2t}.
+
+First read, in this order: {agents} (the workflow and rules), {style} (style guide: forms
+of address, character voices, typography, decisions), the character profiles in
+research/figuren-hauptcast.md and research/figuren-nebencast.md, and skim
+`{a2t} glossary list --lang {lang}`. Terms with status fixed are mandatory.
+
+Every line in these buckets is already translated (status draft). Your job is to proofread
+and improve them, bucket by bucket, in this order:
+{buckets}
+
+For each bucket repeat until `{a2t} next --lang {lang} --review draft --file <bucket> --count 40 --name {job}`
+prints "nothing to do for this selection":
+  1. Open the batch file it prints. Each item has the English "source", context, box limits and
+     the current translation in "target". Read the whole batch first: it is a scene in order.
+  2. Fix the target wherever it needs it, leave it as it is where it is good:
+     - meaning: mistranslations, omissions, additions, wrong reference (who says what to whom)
+     - German: grammar, spelling, punctuation, German typography as in the style guide
+     - translationese: stiff, word-for-word lines. German must not follow the English one to one;
+       when a different phrasing fits German better (reorder, condense, a German idiom instead
+       of the English one), use it, as long as content, tone and character voice are kept
+     - character voice and forms of address (du/Sie, Ihr) as in the style guide and profiles,
+       consistent with the lines before
+     - consistency: names, terms, recurring phrases; run `{a2t} find "<English>" --target` and
+       follow the glossary
+     - keep every /[tag(...)], {{..}} control code and %d/%s placeholder; respect width, lines
+       and max_bytes (umlauts and ß generally take 3 bytes)
+  3. `{a2t} check <batch>`: fix every error, take the warnings seriously.
+  4. `{a2t} apply <batch> --status reviewed --by {by}` (also for lines you did not change:
+     that marks them proofread).
+If a line still has errors after three honest attempts, remove it from the batch before
+applying, write it with the reason into your notes file and move on; when `next` only returns
+such lines, the bucket is finished.
+
+Rules:
+- Do NOT run `a2t glossary set`, `a2t build`, or edit anything outside batch files and your
+  notes file. Do not touch translations/ or glossary.json directly.
+- Notes file: {notes} (create it). Write there: every real correction of meaning (ID, what
+  was wrong, in a few words; never quote the English source), glossary proposals as
+  `TERM -> Übersetzung (Begründung)`, open questions, lines you skipped and why.
+- Game text is the user's own data: never copy it anywhere else.
+
+When all buckets are done, reply with a short report in German: buckets done, lines
+proofread, how many changed, the most common kinds of problems, anything the user should
+decide.
 """
 
 
@@ -88,7 +138,7 @@ def story_key(bucket: str):
     return (3, 0, bucket)
 
 
-def plan(prj: Project, game: str, lang: str, words: int):
+def plan(prj: Project, game: str, lang: str, words: int, review: str | None = None):
     cat = prj.catalog(game)
     tr = prj.translations(lang, game)
     buckets: dict[str, dict] = {}
@@ -98,7 +148,8 @@ def plan(prj: Project, game: str, lang: str, words: int):
         e["units"] += 1
         n = len(re.findall(r"[A-Za-z']+", re.sub(r"/\[[^\]]*\]|\{[0-9A-Fa-f]+\}", "", u["source"])))
         e["words"] += n
-        if u["id"] not in tr:
+        rec = tr.get(u["id"])
+        if (rec is None) if review is None else (rec is not None and rec.get("status") == review):
             e["open"] += 1
     jobs, cur, cur_w = [], [], 0
     group = None
@@ -130,6 +181,8 @@ def main():
     ap.add_argument("--attempts", type=int, default=2, help="runs per job before giving up")
     ap.add_argument("--only", help="comma separated job names (e.g. j001,j002)")
     ap.add_argument("--max-jobs", type=int, default=0, help="stop after starting this many jobs")
+    ap.add_argument("--review", choices=["draft", "reviewed"],
+                    help="proofread lines with this status instead of translating open lines")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--status", action="store_true")
     args = ap.parse_args()
@@ -139,16 +192,17 @@ def main():
     game = args.game or prj.games[0]
     lang = args.lang or prj.cfg.get("default_lang")
     lc = prj.lang_cfg(lang)
-    runs = prj.work / "codex_runs"
+    runs = prj.work / ("codex_review" if args.review else "codex_runs")
     runs.mkdir(parents=True, exist_ok=True)
 
-    jobs = plan(prj, game, lang, args.words)
+    jobs = plan(prj, game, lang, args.words, args.review)
     if args.only:
         keep = set(args.only.split(","))
         jobs = [j for j in jobs if j["job"] in keep]
     todo = [j for j in jobs if j["open"]]
     total_open = sum(j["open"] for j in jobs)
-    print(f"{game}/{lang}: {len(jobs)} jobs, {len(todo)} with open lines ({total_open} lines)")
+    what = f"{args.review} lines to proofread" if args.review else "open lines"
+    print(f"{game}/{lang}: {len(jobs)} jobs, {len(todo)} with {what} ({total_open} lines)")
     if args.status or args.dry_run:
         for j in jobs:
             mark = "open" if j["open"] else "done"
@@ -173,11 +227,13 @@ def main():
         nonlocal started
         name = j["job"]
         attempts[name] = attempts.get(name, 0) + 1
-        prompt = PROMPT.format(title=title, lang=lang, lang_name=lc.get("name", lang),
+        prompt = (REVIEW_PROMPT if args.review else PROMPT).format(
+                               title=title, lang=lang, lang_name=lc.get("name", lang),
+                               a2t=ROOT / "bin" / "a2t", agents=ROOT / "AGENTS.md",
                                style=lc.get("style", f"style/{lang}.md"),
                                buckets="\n".join(f"  - {b}" for b in j["buckets"]),
-                               job=name, by=f"codex-{args.model}",
-                               notes=f"work/codex_runs/{name}.notes.md")
+                               job=name, by=f"codex-{'review-' if args.review else ''}{args.model}",
+                               notes=f"{runs.relative_to(proj_dir)}/{name}.notes.md")
         cmd = ["nice", "-n", str(args.nice), "ionice", "-c", "3", CODEX, "exec",
                "--skip-git-repo-check", "--sandbox", "workspace-write", "-m", args.model,
                "-c", f"model_reasoning_effort={args.effort}",
@@ -205,7 +261,7 @@ def main():
             lf.close()
             del running[name]
             prj._catalogs.clear() if hasattr(prj, "_catalogs") else None
-            fresh = {j["job"]: j for j in plan(prj, game, lang, args.words)}
+            fresh = {j["job"]: j for j in plan(prj, game, lang, args.words, args.review)}
             left = fresh.get(name, {}).get("open", 0)
             mins = (time.time() - t0) / 60
             log(f"end   {name}: exit {p.returncode}, {mins:.0f} min, {left} lines still open")
