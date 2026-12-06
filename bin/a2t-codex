@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Runs the translation of a project with several Codex CLI workers.
+
+The work is split into jobs of whole buckets (a2t translation files), about
+--words source words each, in story order (scripts first, scenes and stages
+interleaved, then U.M.N., then program texts). Each job is one `codex exec`
+in the project folder that translates its buckets with a2t (next / check /
+apply). Workers run at low CPU and IO priority. State lives in the
+translation store: a job is done when its buckets have no open lines, so the
+script can be stopped and started again at any time.
+
+    bin/a2t-codex --project ../xenosaga-translations --lang de --workers 3 [--dry-run]
+    bin/a2t-codex --project ../xenosaga-translations --status
+
+Logs, final reports and the agents' notes (glossary proposals, open
+questions): <project>/work/codex_runs/.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from a2t.project import Project  # noqa: E402
+
+CODEX = os.environ.get("CODEX", os.path.expanduser("~/.local/share/pnpm/bin/codex"))
+
+PROMPT = """You are translating the video game {title} into {lang_name} with the tool a2t.
+Work in this folder (the a2t project folder). The command is ../../bin/a2t.
+
+First read, in this order: ../../AGENTS.md (the workflow and rules), {style} (style guide:
+forms of address, character voices, typography, decisions), the character profiles in
+research/figuren-hauptcast.md and research/figuren-nebencast.md, and skim
+`../../bin/a2t glossary list --lang {lang}`. Terms with status fixed are mandatory; use the
+proposed ones too unless they clearly do not fit, then say so in your notes.
+
+Your job: translate these buckets completely, one after the other, in this order:
+{buckets}
+
+For each bucket repeat until `../../bin/a2t next --lang {lang} --file <bucket> --count 40 --name {job}`
+prints "nothing to do for this selection":
+  1. Open the batch file it prints, fill every "target" (read context_before, speaker, box,
+     max_bytes, glossary of each item; the "boxes" section explains the windows).
+  2. `../../bin/a2t check <batch>`: fix every error, take the warnings seriously (line count,
+     width, glossary, control codes).
+  3. `../../bin/a2t apply <batch> --by {by}`.
+If a line still has errors after three honest attempts (for example a name that cannot be
+shortened enough for its byte budget), leave its target empty, write it with the reason into
+your notes file and move on; when `next` only returns such lines, the bucket is finished.
+
+Consistency: before translating a recurring term, name or phrase, run
+`../../bin/a2t find "<English>" --target` to see how it was translated so far, and follow it.
+Other agents translate other buckets at the same time.
+
+Rules:
+- Do NOT run `a2t glossary set`, `a2t build`, or edit anything outside batch files and your
+  notes file. Do not touch translations/ or glossary.json directly.
+- Notes file: {notes} (create it). Write there: glossary proposals as
+  `TERM -> Übersetzung (Begründung)`, open questions, lines you skipped and why.
+- Game text is the user's own data: never copy it anywhere else.
+
+When all buckets are done, reply with a short report in German: buckets done, number of
+lines, skipped lines, proposals, anything the user should decide.
+"""
+
+
+def story_key(bucket: str):
+    """Sort key: scripts in rough story order, then U.M.N., then program texts."""
+    m = re.match(r"(SCE|ST)(\d+)", bucket)
+    if m:
+        kind, num = m.groups()
+        # SCE0Cxxx = chapter C; ST numbers grow with the story (ST00xx..ST3xxx)
+        frac = (int(num[:2]) - 1) / 18 if kind == "SCE" else int(num) / 3200
+        return (0, round(frac, 4), bucket)
+    if bucket.startswith("umn_"):
+        return (1, 0, bucket)
+    if bucket.startswith("c_"):
+        return (2, 0, bucket)
+    return (3, 0, bucket)
+
+
+def plan(prj: Project, game: str, lang: str, words: int):
+    cat = prj.catalog(game)
+    tr = prj.translations(lang, game)
+    buckets: dict[str, dict] = {}
+    for u in cat["units"]:
+        b = prj.bucket_of(u)
+        e = buckets.setdefault(b, {"units": 0, "open": 0, "words": 0})
+        e["units"] += 1
+        n = len(re.findall(r"[A-Za-z']+", re.sub(r"/\[[^\]]*\]|\{[0-9A-Fa-f]+\}", "", u["source"])))
+        e["words"] += n
+        if u["id"] not in tr:
+            e["open"] += 1
+    jobs, cur, cur_w = [], [], 0
+    group = None
+    for b in sorted(buckets, key=story_key):
+        g = story_key(b)[0]
+        if cur and (cur_w + buckets[b]["words"] > words or g != group):
+            jobs.append(cur)
+            cur, cur_w = [], 0
+        cur.append(b)
+        cur_w += buckets[b]["words"]
+        group = g
+    if cur:
+        jobs.append(cur)
+    return [{"job": f"j{i + 1:03d}", "buckets": js,
+             "words": sum(buckets[b]["words"] for b in js),
+             "open": sum(buckets[b]["open"] for b in js)} for i, js in enumerate(jobs)]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--project", default="../xenosaga-translations")
+    ap.add_argument("--game", default=None)
+    ap.add_argument("--lang", default=None)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--words", type=int, default=2000, help="source words per job")
+    ap.add_argument("--model", default="gpt-6.2-sol")
+    ap.add_argument("--effort", default="high")
+    ap.add_argument("--nice", type=int, default=19)
+    ap.add_argument("--attempts", type=int, default=2, help="runs per job before giving up")
+    ap.add_argument("--only", help="comma separated job names (e.g. j001,j002)")
+    ap.add_argument("--max-jobs", type=int, default=0, help="stop after starting this many jobs")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--status", action="store_true")
+    args = ap.parse_args()
+
+    proj_dir = (ROOT / args.project).resolve() if not Path(args.project).is_absolute() else Path(args.project)
+    prj = Project(proj_dir)
+    game = args.game or prj.games[0]
+    lang = args.lang or prj.cfg.get("default_lang")
+    lc = prj.lang_cfg(lang)
+    runs = prj.work / "codex_runs"
+    runs.mkdir(parents=True, exist_ok=True)
+
+    jobs = plan(prj, game, lang, args.words)
+    if args.only:
+        keep = set(args.only.split(","))
+        jobs = [j for j in jobs if j["job"] in keep]
+    todo = [j for j in jobs if j["open"]]
+    total_open = sum(j["open"] for j in jobs)
+    print(f"{game}/{lang}: {len(jobs)} jobs, {len(todo)} with open lines ({total_open} lines)")
+    if args.status or args.dry_run:
+        for j in jobs:
+            mark = "open" if j["open"] else "done"
+            print(f"  {j['job']} {mark:>4} {j['open']:>5} open {j['words']:>6} words  "
+                  f"{','.join(j['buckets'][:6])}{' ...' if len(j['buckets']) > 6 else ''}")
+        return
+    (runs / "plan.json").write_text(json.dumps(jobs, indent=1))
+
+    title = prj.cfg["games"][game].get("title", game)
+    attempts: dict[str, int] = {}
+    running: dict[str, tuple[subprocess.Popen, object, float]] = {}
+    started = 0
+    queue = list(todo)
+
+    def log(msg):
+        line = f"{dt.datetime.now():%H:%M:%S} {msg}"
+        print(line, flush=True)
+        with open(runs / "driver.log", "a") as f:
+            f.write(line + "\n")
+
+    def launch(j):
+        nonlocal started
+        name = j["job"]
+        attempts[name] = attempts.get(name, 0) + 1
+        prompt = PROMPT.format(title=title, lang=lang, lang_name=lc.get("name", lang),
+                               style=lc.get("style", f"style/{lang}.md"),
+                               buckets="\n".join(f"  - {b}" for b in j["buckets"]),
+                               job=name, by=f"codex-{args.model}",
+                               notes=f"work/codex_runs/{name}.notes.md")
+        cmd = ["nice", "-n", str(args.nice), "ionice", "-c", "3", CODEX, "exec",
+               "--skip-git-repo-check", "--sandbox", "workspace-write", "-m", args.model,
+               "-c", f"model_reasoning_effort={args.effort}",
+               "-o", str(runs / f"{name}.report.md"), prompt]
+        lf = open(runs / f"{name}.log", "a")
+        lf.write(f"\n===== {dt.datetime.now().isoformat(timespec='seconds')} attempt {attempts[name]}\n")
+        lf.flush()
+        p = subprocess.Popen(cmd, cwd=proj_dir, stdin=subprocess.DEVNULL, stdout=lf,
+                             stderr=subprocess.STDOUT)
+        running[name] = (p, lf, time.time())
+        started += 1
+        log(f"start {name} (attempt {attempts[name]}, {j['open']} open lines, "
+            f"{len(j['buckets'])} buckets: {' '.join(j['buckets'][:4])}{' ...' if len(j['buckets']) > 4 else ''})")
+
+    while queue or running:
+        while queue and len(running) < args.workers and not (args.max_jobs and started >= args.max_jobs):
+            launch(queue.pop(0))
+        if not running:
+            break
+        time.sleep(20)
+        for name in list(running):
+            p, lf, t0 = running[name]
+            if p.poll() is None:
+                continue
+            lf.close()
+            del running[name]
+            prj._catalogs.clear() if hasattr(prj, "_catalogs") else None
+            fresh = {j["job"]: j for j in plan(prj, game, lang, args.words)}
+            left = fresh.get(name, {}).get("open", 0)
+            mins = (time.time() - t0) / 60
+            log(f"end   {name}: exit {p.returncode}, {mins:.0f} min, {left} lines still open")
+            if left and attempts[name] < args.attempts:
+                job = dict(fresh[name])
+                queue.append(job)
+            elif left:
+                log(f"      {name}: giving up with {left} open lines (see its notes and log)")
+    log("all jobs finished")
+
+
+if __name__ == "__main__":
+    main()

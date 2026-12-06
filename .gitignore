@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# per machine: disc image paths
+a2t.local.json
+# generated from your own disc: game text and files, never commit or share
+projects/*/work/
+*.iso
+# projects live in their own repos (e.g. xenosaga-translations next to this one);
+# projects/<name> may be a local symlink to one
+/projects/

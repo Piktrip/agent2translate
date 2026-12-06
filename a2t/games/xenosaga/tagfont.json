@@ -1,0 +1,808 @@
+{
+ "source": "traced in xsg-i-decomp: every string that reaches PrintTagFont (src/main/end_print.c)",
+ "symbols": [
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:401,411 eBattleWinOpen3: local tag → analysis window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "analysisTagText"
+  },
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:524 eBattleWinOpen3: msg01_2_0036D610[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "ePtsText"
+  },
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:524 eBattleWinOpen3: msg01_2_0036D610[3] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "expText"
+  },
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:484 eBattleWinOpen3: analysis HP label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "hpText"
+  },
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:235 eBattleWinOpen: information window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "informationTagText"
+  },
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:524 eBattleWinOpen3: msg01_2_0036D610[4] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "moneyText"
+  },
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:524 eBattleWinOpen3: msg01_2_0036D610[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "sPtsText"
+  },
+  {
+   "file": "src/main/e_battle_win_open.c",
+   "evidence": "src/main/e_battle_win_open.c:524 eBattleWinOpen3: msg01_2_0036D610[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "tPtsText"
+  },
+  {
+   "file": "src/main/e_number_main.c",
+   "evidence": "src/main/menu_top_command_check.c:408,433 TopFaceExWinMain: msg_1_0036C360[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "TopMenuReserveText"
+  },
+  {
+   "file": "src/main/endou_test.c",
+   "evidence": "src/main/endou_test.c:2132,2135 BattleWindowTest (debug): message.title (+0x0C) → eBattleWinOpen4 → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "battleWindowTitleText"
+  },
+  {
+   "file": "src/main/endou_test.c",
+   "evidence": "src/main/endou_test.c:2116,2175 BattleWindowTest (debug): tag_16[0] → params.title → eBattleWinOpen → list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "gradeOneTagText"
+  },
+  {
+   "file": "src/main/endou_test.c",
+   "evidence": "src/main/endou_test.c:2219,2434 eNumberTest (debug): tgf_24[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "moji2_27"
+  },
+  {
+   "file": "src/main/endou_test.c",
+   "evidence": "src/main/endou_test.c:2218,2430 eNumberTest (debug): tgf_24[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "moji_26"
+  },
+  {
+   "file": "src/main/endou_test.c",
+   "evidence": "src/main/endou_test.c:2167,2168 BattleWindowTest (debug): reward.title (+0x14) → eBattleWinOpen2 → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "tag_20"
+  },
+  {
+   "file": "src/main/file.c",
+   "evidence": "src/main/file.c:1791–1793 FileThumbnailDisp: msg00_5_0036D668[1] → *text++ → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "fileMoneyText"
+  },
+  {
+   "file": "src/main/file.c",
+   "evidence": "src/main/file.c:1619,1630 tskFileSelect: device/confirmation windows → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "fileSelectText"
+  },
+  {
+   "file": "src/main/file.c",
+   "evidence": "src/main/file.c:1778 FileThumbnailDisp: body window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "shionLevelText"
+  },
+  {
+   "file": "src/main/file.c",
+   "evidence": "src/main/file.c:1815 FileThumbnailDisp: tab label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "slotNumberText"
+  },
+  {
+   "file": "src/main/file.c",
+   "evidence": "src/main/file.c:1791–1793 FileThumbnailDisp: msg00_5_0036D668[0] → *text++ → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "timeText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_top_command_check.c:225 src/main/menu_1.c:382 tag_name_3[1] → MenuTagTextGet(1) in TopStatusWinMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "combatantText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_ether.c:1541 src/main/menu_1.c:382 tag_name_3[6] → MenuTagTextGet(6) in MenuEtherStatusMain: renderTitle (+0x9C) alias → WindowDXMain → eTagFontMain → PrintTagFont",
+   "symbol": "fromText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_skill.c:343 src/main/menu_1.c:382 tag_name_3[2] → MenuTagTextGet(2) in MenuSkillStatusMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menu1ReserveText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_agws_para_set.c:1433 src/main/menu_1.c:382 tag_name_3[3] → MenuTagTextGet(3) in AgwsNameMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "registeredCombatantText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_agws_para_set.c:1435 src/main/menu_1.c:382 tag_name_3[4] → MenuTagTextGet(4) in AgwsNameMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "registeredReserveText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_ether.c:1635 src/main/menu_1.c:382 tag_name_3[7] → MenuTagTextGet(7) in MenuEtherStatusMain2: title (+0x0C) alias → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "targetText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_ether.c:1761 src/main/menu_1.c:382 tag_name_3[8] → MenuTagTextGet(8) in MenuEtherStatusMain2: renderTitle (+0x9C) alias → WindowDXMain → eTagFontMain → PrintTagFont",
+   "symbol": "toText"
+  },
+  {
+   "file": "src/main/menu_1.c",
+   "evidence": "src/main/menu_ether.c:1536 src/main/menu_1.c:382 tag_name_3[5] → MenuTagTextGet(5) in MenuEtherStatusMain: renderTitle (+0x9C) alias → WindowDXMain → eTagFontMain → PrintTagFont",
+   "symbol": "userText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/seisan_count_init1.c:398,438,445 SeisanTimeEx: msg00_0_0036DAB8[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "SeisanClearTimeText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/seisan_count_init1.c:662,798,807,816,941 tskSeisanStatus: msg00_3_0036DAD8[3] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "SeisanLevelUpText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/seisan_count_init1.c:398,438,445 SeisanTimeEx: msg00_0_0036DAB8[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "SeisanMoneyText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/seisan_count_init1.c:393 SeisanTimeEx: msg00_0_0036DAB8[0] → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "SeisanPartyText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:1109,1160 AgwsStatusMain: msg_10[4] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "aglText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:1109,1160 AgwsStatusMain: msg_10[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "dpowText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:1109,1160 AgwsStatusMain: msg_10[3] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "earmText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:1109,1160 AgwsStatusMain: msg_10[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuAgwsParaSetFhpText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:730,761 AgwsSelectMain: AgwsSelectWindow.title (+0x0C) via WindowDX cast → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuWindowTitleText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:1109,1160 AgwsStatusMain: msg_10[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "parmText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:939,989,1051 MenuAgwsListMake_Pilot → AgwsListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "pilotListTitleText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:739,761 AgwsSelectMain: AgwsSelectWindow.title (+0x0C) via WindowDX cast → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "selectWindowTitleText"
+  },
+  {
+   "file": "src/main/menu_agws_para_set.c",
+   "evidence": "src/main/menu_agws_para_set.c:1109,1160 AgwsStatusMain: msg_10[5] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "wagText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:2037 MenuEtherListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherListEPointsTitleText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:1991 MenuEtherListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherListEpTitleText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:2073 MenuEtherListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherListSubTitleText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:2016 MenuEtherListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherListWtTitleText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:1113 MenuEtherMenuMain: command window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherMenuTitleText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:1229,1300 MenuEtherExMain: msg00_3_0036DC28[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherPointsText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:2166,2211 MenuEtherListMain2: result window (also updates title_font.render.text) → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherResultTitleText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:1128 MenuEtherMenuMain: selection window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherSelectTitleText"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:2242 MenuEtherListMain2: title_font.render.text → WindowDXMain → eTagFontMain → PrintTagFont",
+   "symbol": "etherTransferRenderTitle"
+  },
+  {
+   "file": "src/main/menu_ether.c",
+   "evidence": "src/main/menu_ether.c:1229,1300 MenuEtherExMain: msg00_3_0036DC28[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "etherWtText"
+  },
+  {
+   "file": "src/main/menu_item.c",
+   "evidence": "src/main/menu_item.c:1206,1255 MenuItemStatusAgwsMain: HP label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "fhpText"
+  },
+  {
+   "file": "src/main/menu_item.c",
+   "evidence": "src/main/menu_item.c:1397,1419 MenuItemListMake01/02: list.title → MenuItemListMain → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "listNum3NumText"
+  },
+  {
+   "file": "src/main/menu_item.c",
+   "evidence": "src/main/menu_item.c:1312,1354 MenuItemListMake00/00_1: list.title → MenuItemListMain → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "listNumText"
+  },
+  {
+   "file": "src/main/menu_item.c",
+   "evidence": "src/main/menu_item.c:1949 MenuItemSegmentMain: tag_msg_5[0] → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "locationTagText"
+  },
+  {
+   "file": "src/main/menu_item.c",
+   "evidence": "src/main/menu_item.c:1949 MenuItemSegmentMain: tag_msg_5[1] → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "rareItemTagText"
+  },
+  {
+   "file": "src/main/menu_item.c",
+   "evidence": "src/main/menu_item.c:1573,1580 MenuItemSelectMain: msg10_3[0] → titleTable[0] → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "sortText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2861,2972 CharParameterMain: msg_5[6] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "agilityText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:3504,3559 CharPointMain: msg_7_0036D938[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "currentText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:3299,3430 CharListMake_Para → CharListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "listWindowTag"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2861,2972 CharParameterMain: msg_5[4] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetDexterityText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2331,2358 CharExMain: msg00_4_0036D900[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetEPtsText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2861,2972 CharParameterMain: msg_5[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetEatkText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2861,2972 CharParameterMain: msg_5[3] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetEdefText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2861,2972 CharParameterMain: msg_5[5] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetEvasionText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2331,2358 CharExMain: msg00_4_0036D900[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetSPtsText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2861,2972 CharParameterMain: msg_5[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetStrengthText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2331,2358 CharExMain: msg00_4_0036D900[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetTPtsText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2861,2972 CharParameterMain: msg_5[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuParaPtRateGetVitalityText"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2237 CharMenuMain: command window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuTitleLabel"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:2248 CharMenuMain: selection window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "selectTitleLabel"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:3496 CharPointMain: points window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "tPtsTitleLabel"
+  },
+  {
+   "file": "src/main/menu_para_pt_rate_get.c",
+   "evidence": "src/main/menu_para_pt_rate_get.c:3504,3559 CharPointMain: msg_7_0036D938[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "totalText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3398,3506 MenuShopParameter: msg00_9[6] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopAglText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3541 MenuShopEx2: ammo window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopBulletTitleText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3398,3506 MenuShopParameter: msg00_9[4] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopDexText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3420,3506 MenuShopParameter: msg01_10[1] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopDpowText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3420,3506 MenuShopParameter: msg01_10[3] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopEarmText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3398,3506 MenuShopParameter: msg00_9[2] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopEatkText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3398,3506 MenuShopParameter: msg00_9[3] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopEdefText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2321,2330 MenuShopEx: msg00_5_0036DB68[3] → equipment label via labels[3] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopEquipText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3398,3506 MenuShopParameter: msg00_9[5] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopEvaText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3420,3506 MenuShopParameter: msg01_10[0] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopFhpText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:1675 MenuShopSelect: command window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopMenuTagText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2284 MenuShopEx: msg00_5_0036DB68[1] → money header → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopMoneyText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3420,3506 MenuShopParameter: msg01_10[2] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopParmText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2739 MenuShopSeisan02: pay window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopPayText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2099,2245 MenuShopListChange00 → MenuShopList: title: msg00_4_0036DB60[0] → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopPriceColumnText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2133,2245 MenuShopListChange01 → MenuShopList: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopPriceListTitleText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2362 MenuShopEx: msg00_5_0036DB68[4] → price header → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopPriceText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2580,2640 MenuShopSeisan: msg01_7[3] (also MenuShopSeisan02: msg01_8_0036DBA0[1]) → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopResultText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:1689 MenuShopSelect: choice window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopSelectTagText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2099,2245 MenuShopListChange00 → MenuShopList: title: msg00_4_0036DB60[1] → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopStockColumnText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2284,2360 MenuShopEx: msg00_5_0036DB68[0] → stock header → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopStockText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3398,3506 MenuShopParameter: msg00_9[0] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopStrText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2898,3010 MenuShopEx02: target label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopTargetTagText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2295,2380,2391 MenuShopEx: msg00_5_0036DB68[2] → party label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopTargetText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:2580,2640 MenuShopSeisan: msg01_7[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopTotalText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3398,3506 MenuShopParameter: msg00_9[1] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopVitText"
+  },
+  {
+   "file": "src/main/menu_shop.c",
+   "evidence": "src/main/menu_shop.c:3420,3506 MenuShopParameter: msg01_10[5] → labels[i].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "menuShopWaglText"
+  },
+  {
+   "file": "src/main/menu_skill.c",
+   "evidence": "src/main/menu_skill.c:564,602 MenuSkillExMain: msg00_3_0036DD78[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "skillLevelText"
+  },
+  {
+   "file": "src/main/menu_skill.c",
+   "evidence": "src/main/menu_skill.c:957,1102 MenuSkillListChange00 → MenuSkillListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "skillListHeaderText"
+  },
+  {
+   "file": "src/main/menu_skill.c",
+   "evidence": "src/main/menu_skill.c:491 MenuSkillMenuMain: command windows → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "skillMenuText"
+  },
+  {
+   "file": "src/main/menu_skill.c",
+   "evidence": "src/main/menu_skill.c:564,602 MenuSkillExMain: msg00_3_0036DD78[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "skillPointsText"
+  },
+  {
+   "file": "src/main/menu_skill.c",
+   "evidence": "src/main/menu_skill.c:734 MenuSkillSetListMain: equipped skills window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "skillSetListText"
+  },
+  {
+   "file": "src/main/menu_skill.c",
+   "evidence": "src/main/menu_skill.c:989,1102 MenuSkillListChange01 → MenuSkillListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "skillSetText"
+  },
+  {
+   "file": "src/main/menu_system.c",
+   "evidence": "src/main/menu_system.c:412 MenuSystemMenuMain: titleWindow → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "configurationText"
+  },
+  {
+   "file": "src/main/menu_system.c",
+   "evidence": "src/main/menu_system.c:443,463 MenuSystemMenuMain: choiceWindow/confirmWindow → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "selectionText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1042 MenuTecMenuMain: window[0] → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "function": "MenuTecMenuMain",
+   "literal": "Menu"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1057 MenuTecMenuMain: window[1] → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "function": "MenuTecMenuMain",
+   "literal": "Select"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1813 MenuTecSetWinMain: upgrade window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "function": "MenuTecSetWinMain",
+   "literal": "Set\u0003,Lv\u0003\u0012T.Pts"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1470 MenuTecListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "listTitleText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1567 MenuTecListMain2: equipped tech window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "setListHiTitleText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1569 MenuTecListMain2: equipped tech window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "setListLwTitleText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1757 MenuTecSetWinMain.subListChange: msg02_9[0] (0x004DB3B0) → row[1].number[0].value → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "speedLimitedValue"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1818 MenuTecSetWinMain: msg00_7[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "speedText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1759 MenuTecSetWinMain.subListChange: msg02_9[1] (0x004DB3A8) → row[1].number[0].value → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "speedUnlimitedValue"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1439 MenuTecListMain: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "techListTitleText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1109,1123 MenuTecExMain: msg00_3_0036DC88[0] → labelWords[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "techPointsText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1818 MenuTecSetWinMain: msg00_7[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "techText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1782,1787,1792,1887 MenuTecSetWinMain: msg01_8_0036DCB8[0] → label[1].render.text → eTagFontMain → PrintTagFont",
+   "symbol": "upOkText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[0] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA0Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[1] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA1Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[2] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA2Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[3] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA3Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[4] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA4Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[5] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA5Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[6] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA6Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[7] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA7Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[8] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA8Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1762 MenuTecSetWinMain.subListChange: msg03_10[9] → row[2].number[0].value (indexed by saved wait) → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "waitLevelA9Text"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1818 MenuTecSetWinMain: msg00_7[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "waitText"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:1256 MenuStatusDisp: label[1].text → endPrintExtFunc(END_PRINT_CMD_TAG_FONT) at line 1261 → PrintTagFont",
+   "function": "MenuStatusDisp",
+   "literal": "\u0001Ep"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:1359 MenuStatusDisp: label[5].text → endPrintExtFunc(END_PRINT_CMD_TAG_FONT) at line 1366 → PrintTagFont",
+   "function": "MenuStatusDisp",
+   "literal": "\u0001Exp"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:1207 MenuStatusDisp: label[0].text → endPrintExtFunc(END_PRINT_CMD_TAG_FONT) at line 1212 → PrintTagFont",
+   "function": "MenuStatusDisp",
+   "literal": "\u0001Hp"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:1301 MenuStatusDisp: label[2].text → endPrintExtFunc(END_PRINT_CMD_TAG_FONT) at line 1303 → PrintTagFont",
+   "function": "MenuStatusDisp",
+   "literal": "\u0001Lv"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:1323 MenuStatusDisp: label[3].text → endPrintExtFunc(END_PRINT_CMD_TAG_FONT) at line 1328 → PrintTagFont",
+   "function": "MenuStatusDisp",
+   "literal": "\u0001Nextlv"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:408,433 TopFaceExWinMain: msg_1_0036C360[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "topMenuMoneyText"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:408,433 TopFaceExWinMain: msg_1_0036C360[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "topMenuTimeText"
+  },
+  {
+   "file": "src/main/menu_top_command_check.c",
+   "evidence": "src/main/menu_top_command_check.c:341 TopMenuWinMain: command window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "topMenuTitleText"
+  },
+  {
+   "file": "src/main/seisan_count_init1.c",
+   "evidence": "src/main/menu_shop.c:2575 MenuShopSeisan: msg00_6[0] → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "MenuShopBuyText"
+  },
+  {
+   "file": "src/main/seisan_count_init1.c",
+   "evidence": "src/main/menu_shop.c:2634 MenuShopSeisan: msg00_6[1] → title_font.render.text → WindowDXMain → eTagFontMain → PrintTagFont",
+   "symbol": "MenuShopSellText"
+  },
+  {
+   "file": "src/main/seisan_count_init1.c",
+   "evidence": "src/main/seisan_count_init1.c:643 tskSeisanStatus: combatant window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "combatantTitleText"
+  },
+  {
+   "file": "src/main/seisan_count_init1.c",
+   "evidence": "src/main/seisan_count_init1.c:662,798,807,816,941 tskSeisanStatus: msg00_3_0036DAD8[1] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "seisanEndPointsText"
+  },
+  {
+   "file": "src/main/seisan_count_init1.c",
+   "evidence": "src/main/seisan_count_init1.c:662,798,807,816,941 tskSeisanStatus: msg00_3_0036DAD8[2] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "seisanStartPointsText"
+  },
+  {
+   "file": "src/main/seisan_count_init1.c",
+   "evidence": "src/main/seisan_count_init1.c:662,798,807,816,941 tskSeisanStatus: msg00_3_0036DAD8[0] → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "seisanTotalPointsText"
+  },
+  {
+   "file": "src/ov01/menu.c",
+   "evidence": "src/ov01/menu.c:532,535 menuOpenEth: ethWin.title → eBattleWinOpen → list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuEtherListText"
+  },
+  {
+   "file": "src/ov01/menu.c",
+   "evidence": "src/ov01/menu.c:629,632 menuOpenItm: itmWin.title → eBattleWinOpen → list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuItemsListText"
+  },
+  {
+   "file": "src/ov01/menu.c",
+   "evidence": "src/ov01/menu.c:2738–2739 menuStatNamePut: params.iconGraphic (+0x14) → eBattleWinOpen2 param->title (+0x14) → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "menuStatusText"
+  },
+  {
+   "file": "src/ov02/tsk_umn_mail_pas.c",
+   "evidence": "src/ov02/tsk_umn_mail_pas.c:1652 tskUmnMailMenu: window2 → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "mailMenuTagText"
+  },
+  {
+   "file": "src/ov02/tsk_umn_mail_pas.c",
+   "evidence": "src/ov02/tsk_umn_mail_pas.c:1796,1884 tskUmnMailExWin: row number label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "mailNumberTagText"
+  },
+  {
+   "file": "src/ov02/tsk_umn_mail_pas.c",
+   "evidence": "src/ov02/tsk_umn_mail_pas.c:1638 tskUmnMailMenu: window1 → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "mailSelectTagText"
+  },
+  {
+   "file": "src/ov02/tsk_umn_plugin_pas.c",
+   "evidence": "src/ov02/tsk_umn_plugin_pas.c:352,376 tskUmnPluginExWin: item number label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "msg00_1_00A10C48"
+  },
+  {
+   "file": "src/ov02/tsk_umn_plugin_pas.c",
+   "evidence": "src/ov02/tsk_umn_plugin_pas.c:253,287 tskUmnPluginList: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "pluginListTitleText"
+  },
+  {
+   "file": "src/ov02/tsk_umn_simulation_pas.c",
+   "evidence": "src/ov02/tsk_umn_simulation_pas.c:315,373 tskUmnSimulationList: list.title → WindowSPMain → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "simulationInfoTitleText"
+  },
+  {
+   "file": "src/ov02/umn_guno_data_base_get.c",
+   "evidence": "src/ov02/umn_guno_data_base_get.c:809 tskUmnDataBaseMenu: menu window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "dataBaseMenuTagText"
+  },
+  {
+   "file": "src/ov02/umn_guno_data_base_get.c",
+   "evidence": "src/ov02/umn_guno_data_base_get.c:1032,1101 tskUmnDataBaseKeyWord: number label → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "dataBaseNumberTagText"
+  },
+  {
+   "file": "src/ov02/umn_guno_data_base_get.c",
+   "evidence": "src/ov02/umn_guno_data_base_get.c:517 tskUmnDataBaseName: row window → tag_id → WindowDXMain → eTagFontSet → eTagFontMain → PrintTagFont",
+   "symbol": "dataBaseRowTagText"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1757 msg02_9[0] → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "speedLimitedValue"
+  },
+  {
+   "file": "src/main/menu_tec.c",
+   "evidence": "src/main/menu_tec.c:1759 msg02_9[1] → eNumberMain(format 10) → END_PRINT_CMD_TAG_FONT → PrintTagFont",
+   "symbol": "speedUnlimitedValue"
+  }
+ ]
+}

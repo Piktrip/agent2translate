@@ -1,0 +1,4 @@
+#!/bin/sh
+# agent2translate launcher: works from anywhere.
+here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m a2t "$@"
