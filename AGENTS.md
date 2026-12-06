@@ -1,5 +1,15 @@
 # agent2translate – instructions for AI agents (Codex, Claude, ...)
 
+## Rule number one: no game data
+
+Never commit, push, paste into an issue or pull request, or attach to a release
+anything that comes from the game: original text (not even quoted lines),
+graphics, sound, program files, disc bytes, disc images, or anything from a
+project's `work/` folder (it is generated from the user's disc and gitignored).
+Translations hold only ID, translated text, status and a short hash of the
+original. Language packs are made with `a2t pack`, which refuses patches that
+carry original bytes. When in doubt, leave it out and ask the user.
+
 agent2translate (`a2t`) lets agents translate game text and see, for every line, how
 much room the game has for it. It reads the text straight from the user's disc image,
 keeps translations in small JSON files, checks them against the game's real layout

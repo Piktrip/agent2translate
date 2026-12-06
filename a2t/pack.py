@@ -36,6 +36,32 @@ targets and a style guide in the project, then `a2t pack --lang <code>`.
 """
 from __future__ import annotations
 
+
+NOTICE_SHORT = ("No game data: this pack holds only the translation and instructions for changing "
+                "the original files. The game's own bytes come from the player's own disc.")
+
+NOTICE_README = """{title}: {name} ({lang}) language pack, version {version}
+Made with agent2translate (a2t pack) for disc {disc}.
+
+NO GAME DATA
+This pack contains no data from the game: no original text, graphics, sound,
+program files or disc bytes. It holds only the translation and instructions
+(BPS patches) for changing the original files. Every byte of the game comes
+from your own, legally obtained disc when the launcher or a2t applies the pack.
+Share the pack, never the files made from it: those contain game data.
+
+KEINE SPIELDATEN
+Dieses Paket enthält keine Daten aus dem Spiel: keinen Originaltext, keine
+Grafiken, keinen Ton, keine Programmdateien und keine Bytes von der Disc. Es
+enthält nur die Übersetzung und Anweisungen (BPS-Patches), wie die Original-
+dateien geändert werden. Jedes Byte des Spiels kommt beim Anwenden aus deiner
+eigenen, legal erworbenen Disc. Teile das Paket, nie die daraus gebauten
+Dateien: die enthalten Spieldaten.
+
+Use: put this folder into ~/.local/share/xenosaga-pc/lang/ or into a lang/
+folder next to the AppImage, then choose the language in the launcher.
+"""
+
 import datetime as dt
 import json
 import zlib
@@ -193,7 +219,11 @@ def build_pack(prj, game: str, lang: str, enc: dict[str, bytes], out: Path,
     }
     if movie_count:
         manifest["movies"] = {"file": "movies.json", "count": movie_count}
+    manifest["notice"] = NOTICE_SHORT
     (out / "language.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    (out / "README.txt").write_text(NOTICE_README.format(
+        title=manifest["title"], name=manifest["name"], lang=lang, disc=manifest["disc"] or "?",
+        version=manifest["version"]))
     log(f"{out}: {len(manifest['files'])} archive files, {len(manifest['programs'])} program "
         f"files, {len(strings)} program strings, {lit_total} new bytes in the patches"
         + (f", {movie_count} movie subtitle cues" if movie_count else "")

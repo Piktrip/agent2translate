@@ -1,5 +1,16 @@
 # agent2translate (a2t)
 
+> **Keine Spieldaten.** Dieses Repository und seine Releases enthalten **keine Daten aus
+> Xenosaga**: keinen Originaltext, keine Grafiken, keinen Ton, keine Programmdateien, keine
+> Bytes von der Disc und keine Disc-Images. Alles, was vom Spiel stammt, liest `a2t` aus
+> deiner **eigenen, legal erworbenen Disc**, und es bleibt auf deinem Rechner (`work/` ist
+> gitignored). Beiträge, die Spieldaten enthalten, werden nicht angenommen.
+>
+> **No game data.** This repository and its releases contain **no Xenosaga data**: no
+> original text, graphics, sound, program files, disc bytes or disc images. Everything that
+> comes from the game is read from **your own, legally obtained disc** and stays on your
+> machine. Contributions that contain game data are not accepted.
+
 Ein Werkzeug, mit dem KI-Agenten (Codex, Claude) Spiele übersetzen und dabei für **jede
 Zeile genau sehen, wie viel Platz das Spiel hat**: Pixelbreite pro Zeile mit den echten
 Font-Metriken, automatischer Zeilenumbruch wie in der Engine, Zeilen pro Seite,
