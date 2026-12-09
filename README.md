@@ -59,12 +59,13 @@ cd ../xenosaga-translations
 Disc-Pfade stehen in `xenosaga-translations/a2t.local.json` (Vorlage: `a2t.local.example.json`) (Episode I), dazu der Pfad zum
 Decomp (`decomp`) für die Programmtexte.
 
-## Einen Übersetzungsauftrag an Codex geben
+## Einen Übersetzungsauftrag an einen Agenten geben
 
-Codex im Ordner `xenosaga-translations` starten, z. B.:
+Den Agenten (Codex, Claude Code, …) im Ordner `xenosaga-translations` starten und ihm
+`AGENTS.md` zu lesen geben. Beispiel mit Codex:
 
 ```bash
-codex exec --skip-git-repo-check --sandbox workspace-write -m gpt-6.2-sol "Lies ../agent2translate/AGENTS.md und style/de.md. Übersetze mit a2t die Datei ST0010 vollständig ins Deutsche (a2t next --lang de --file ST0010, dann check, dann apply --by codex). Melde am Ende offene Fragen und Glossar-Vorschläge." < /dev/null
+codex exec --sandbox workspace-write "Lies ../agent2translate/AGENTS.md und style/de.md. Übersetze mit a2t die Datei ST0010 vollständig ins Deutsche (a2t next --lang de --file ST0010, dann check, dann apply --by codex). Melde am Ende offene Fragen und Glossar-Vorschläge." < /dev/null
 ```
 
 Mehrere Agenten können parallel an **verschiedenen Dateien** arbeiten (`--file`), weil jede
@@ -85,7 +86,7 @@ Skriptdatei ihre eigene Übersetzungsdatei hat.
 | `a2t autofill --lang de` | Sprecher-Labels aus dem Glossar, Zeilen ohne Wörter |
 | `a2t budget` | Dateigröße gegen Speicher-Slot (0x2D000 pro Szene) |
 | `a2t build --game ep1 --iso Xenosaga1-DE.iso` | gepatchtes ISO (oder `--out DIR` für lose Dateien) |
-| `a2t build --game ep1 --src ~/xsg-int` | Programmtexte zusätzlich in die C-Quellen des Ports schreiben |
+| `a2t build --game ep1 --src <port-quellen>` | Programmtexte zusätzlich in die C-Quellen des Ports schreiben |
 | `a2t next --lang de --file c_menu_shop` / `--file umn_mail_0002` | Batches für Programmtexte / U.M.N. |
 | `a2t next --lang de --file mv1022` | Batch für eingebrannte Filmuntertitel eines Films |
 | `a2t pack --lang de` | Sprachpaket zum Teilen, ohne Spieldaten (siehe unten) |
