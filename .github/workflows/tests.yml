@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Optional dependency for the movie subtitle tests
+        run: python3 -m pip install pillow
       - name: Unit tests (synthetic data only, no game data)
         run: for t in tests/test_*.py; do PYTHONPATH=. python3 "$t" || exit 1; done
       - name: BPS self-test
