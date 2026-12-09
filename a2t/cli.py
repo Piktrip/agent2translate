@@ -491,7 +491,7 @@ def seed_glossary(prj, args):
             if not GENERIC.search(n):
                 # a proper name: proposed unchanged, to be confirmed
                 t["targets"] = {lang: {"text": n, "status": "proposed",
-                                       "note": "Eigenname, Vorschlag: unverändert"}
+                                       "note": "proper name, proposed unchanged"}
                                 for lang in prj.cfg.get("languages", {})}
             gl.terms.append(t)
             added += 1

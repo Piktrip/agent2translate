@@ -66,7 +66,7 @@ Rules:
 - Do NOT run `a2t glossary set`, `a2t build`, or edit anything outside batch files and your
   notes file. Do not touch translations/ or glossary.json directly.
 - Notes file: {notes} (create it). Write there: glossary proposals as
-  `TERM -> Übersetzung (Begründung)`, open questions, lines you skipped and why.
+  `TERM -> translation (reason)`, open questions, lines you skipped and why.
 - Game text is the user's own data: never copy it anywhere else.
 
 When all buckets are done, reply with a short report in German: buckets done, number of
@@ -114,7 +114,7 @@ Rules:
   notes file. Do not touch translations/ or glossary.json directly.
 - Notes file: {notes} (create it). Write there: every real correction of meaning (ID, what
   was wrong, in a few words; never quote the English source), glossary proposals as
-  `TERM -> Übersetzung (Begründung)`, open questions, lines you skipped and why.
+  `TERM -> translation (reason)`, open questions, lines you skipped and why.
 - Game text is the user's own data: never copy it anywhere else.
 
 When all buckets are done, reply with a short report in German: buckets done, lines

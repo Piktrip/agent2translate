@@ -1,184 +1,188 @@
 # agent2translate (a2t)
 
-> **Keine Spieldaten.** Dieses Repository und seine Releases enthalten **keine Daten aus
-> Xenosaga**: keinen Originaltext, keine Grafiken, keinen Ton, keine Programmdateien, keine
-> Bytes von der Disc und keine Disc-Images. Alles, was vom Spiel stammt, liest `a2t` aus
-> deiner **eigenen, legal erworbenen Disc**, und es bleibt auf deinem Rechner (`work/` ist
-> gitignored). Beiträge, die Spieldaten enthalten, werden nicht angenommen.
->
 > **No game data.** This repository and its releases contain **no Xenosaga data**: no
 > original text, graphics, sound, program files, disc bytes or disc images. Everything that
-> comes from the game is read from **your own, legally obtained disc** and stays on your
-> machine. Contributions that contain game data are not accepted.
+> comes from the game is read by `a2t` from **your own, legally obtained disc**, and it stays
+> on your machine (`work/` is gitignored). Contributions that contain game data are not
+> accepted.
 
-Ein Werkzeug, mit dem KI-Agenten (Codex, Claude) Spiele übersetzen und dabei für **jede
-Zeile genau sehen, wie viel Platz das Spiel hat**: Pixelbreite pro Zeile mit den echten
-Font-Metriken, automatischer Zeilenumbruch wie in der Engine, Zeilen pro Seite,
-Puffergrößen, Speicherbudget pro Datei, Steuer-Tags und Glossar.
+A tool that lets AI agents (Codex, Claude, ...) translate games while seeing **exactly how
+much room the game has for every line**: the pixel width of each line with the real font
+metrics, automatic line wrapping as the engine does it, lines per page, buffer sizes, the
+memory budget of each file, control tags and the glossary.
 
-Allgemein gebaut (Spiele kommen als Plugins), erstes Projekt: **Xenosaga Episode I → Deutsch**.
+Built to be general (games come as plugins). First project: **Xenosaga Episode I → German**.
 
-## Aufbau
+## Layout
 
 ```
-bin/a2t                 Kommando (Python 3, nur Standardbibliothek; Pillow optional für PNGs)
-a2t/                    Kern: CLI, Projekt, Übersetzungsspeicher, Glossar, Checks
-a2t/games/xenosaga/     Plugin: ISO + Archiv, FL00-Volumes, Java-Klassen, Font, Layout
-AGENTS.md               Anleitung für Agenten (CLAUDE.md verweist darauf)
-tests/                  Tests mit synthetischen Daten (PYTHONPATH=. python3 tests/test_*.py)
+bin/a2t                 the command (Python 3, standard library only; Pillow optional, for PNGs)
+a2t/                    core: CLI, project, translation memory, glossary, checks, language packs
+a2t/games/xenosaga/     plugin: ISO + archive, FL00 volumes, Java classes, font, layout
+AGENTS.md               guide for agents (CLAUDE.md points to it)
+tests/                  tests with synthetic data only (PYTHONPATH=. python3 tests/test_*.py)
 ```
 
-Die Projekte (Übersetzungen, Glossar, Styleguide) liegen in eigenen Repos, für Xenosaga
-in **xenosaga-translations** neben diesem Ordner:
+Projects (translations, glossary, style guide) live in their own repositories. For Xenosaga
+that is [xenosaga-translations](https://github.com/Piktrip/xenosaga-translations), cloned
+next to this folder:
 
 ```
 xenosaga-translations/
-  a2t.json              Projekt: Spiele, Sprachen, Font-Patches
-  a2t.local.json        nur lokal (gitignored): Pfade zu deinen Disc-Images
-  glossary.json         gemeinsames Glossar für alle Episoden
-  style/de.md           Styleguide Deutsch (Anrede, Typografie, offene Entscheidungen)
-  research/             Story/Ton, Figurenstimmen, Terminologie (von Haiku-Agenten)
-  translations/de/ep1/  die Übersetzungen, eine JSON-Datei pro Skriptdatei
-  work/                 aus deiner Disc erzeugt (gitignored, nie teilen): Katalog, Batches
+  a2t.json              project: games, languages, font patches
+  a2t.local.json        local only (gitignored): paths to your disc images
+  glossary.json         shared glossary for all episodes
+  style/de.md           German style guide (forms of address, typography, open decisions)
+  research/             story and tone, character voices, terminology
+  translations/de/ep1/  the translations, one JSON file per script file
+  work/                 made from your disc (gitignored, never share): catalog, batches, packs
 ```
 
-`a2t` findet ein Projekt über die `a2t.json` im aktuellen Ordner (oder `A2T_PROJECT`).
+`a2t` finds a project by the `a2t.json` in the current folder (or `A2T_PROJECT`).
 
-Die Übersetzungsdateien enthalten nur ID, deutschen Text und Status, keinen Originaltext.
-Der englische Text kommt aus deinem ISO oder, für eingebrannte Filmuntertitel, aus
-der lokalen `work/ep1/movies/subs.json` (`a2t extract`).
+The translation files hold only an ID, the translated text and a status, never the original
+text. The English text comes from your disc image or, for burned-in movie subtitles, from the
+local `work/ep1/movies/subs.json` (`a2t extract`).
 
-## Einrichten (einmal)
+## Setup (once)
 
 ```bash
-cd ../xenosaga-translations
-../agent2translate/bin/a2t extract ep1        # liest das ISO, ~1,5 s
+git clone https://github.com/Piktrip/agent2translate
+git clone https://github.com/Piktrip/xenosaga-translations
+cd xenosaga-translations
+cp a2t.local.example.json a2t.local.json      # enter the path to your disc image
+../agent2translate/bin/a2t extract ep1        # reads the disc image, ~1.5 s
 ../agent2translate/bin/a2t status
 ```
 
-Disc-Pfade stehen in `xenosaga-translations/a2t.local.json` (Vorlage: `a2t.local.example.json`) (Episode I), dazu der Pfad zum
-Decomp (`decomp`) für die Programmtexte.
+Disc paths go into `xenosaga-translations/a2t.local.json` (template:
+`a2t.local.example.json`), together with the path to the decomp (`decomp`) for the program
+texts.
 
-## Einen Übersetzungsauftrag an einen Agenten geben
+## Giving a translation job to an agent
 
-Den Agenten (Codex, Claude Code, …) im Ordner `xenosaga-translations` starten und ihm
-`AGENTS.md` zu lesen geben. Beispiel mit Codex:
+Start the agent (Codex, Claude Code, ...) in the `xenosaga-translations` folder and have it
+read `AGENTS.md`. Example with Codex:
 
 ```bash
-codex exec --sandbox workspace-write "Lies ../agent2translate/AGENTS.md und style/de.md. Übersetze mit a2t die Datei ST0010 vollständig ins Deutsche (a2t next --lang de --file ST0010, dann check, dann apply --by codex). Melde am Ende offene Fragen und Glossar-Vorschläge." < /dev/null
+codex exec --sandbox workspace-write "Read ../agent2translate/AGENTS.md and style/de.md. Use a2t to translate the file ST0010 completely into German (a2t next --lang de --file ST0010, then check, then apply --by codex). At the end, report open questions and glossary suggestions." < /dev/null
 ```
 
-Mehrere Agenten können parallel an **verschiedenen Dateien** arbeiten (`--file`), weil jede
-Skriptdatei ihre eigene Übersetzungsdatei hat.
+Several agents can work in parallel on **different files** (`--file`), because every script
+file has its own translation file.
 
-## Wichtige Befehle
+## Main commands
 
-| Befehl | Zweck |
+| Command | Purpose |
 |---|---|
-| `a2t next --lang de --file ST0010` | Batch mit Quelltext, Kontext, Box-Limits, Glossartreffern |
-| `a2t check <batch>` | Pixelbreiten, Umbruch, Zeilen, Tags, Glossar, Zeichen |
-| `a2t apply <batch> --by codex` | übernimmt fehlerfreie Zeilen (Status `draft`) |
-| `a2t fit "Text" --box cf` | wie viel Platz ist da? |
-| `a2t find "Gnosis" --target` | wie wurde etwas bisher übersetzt? |
-| `a2t status --files open` | Fortschritt, offene Dateien |
-| `a2t next --review draft` / `a2t mark reviewed <ids>` | Korrekturdurchgang |
-| `a2t glossary list --open` / `glossary set "Term" "Übersetzung" --status fixed` | Glossar |
-| `a2t autofill --lang de` | Sprecher-Labels aus dem Glossar, Zeilen ohne Wörter |
-| `a2t budget` | Dateigröße gegen Speicher-Slot (0x2D000 pro Szene) |
-| `a2t build --game ep1 --iso Xenosaga1-DE.iso` | gepatchtes ISO (oder `--out DIR` für lose Dateien) |
-| `a2t build --game ep1 --src <port-quellen>` | Programmtexte zusätzlich in die C-Quellen des Ports schreiben |
-| `a2t next --lang de --file c_menu_shop` / `--file umn_mail_0002` | Batches für Programmtexte / U.M.N. |
-| `a2t next --lang de --file mv1022` | Batch für eingebrannte Filmuntertitel eines Films |
-| `a2t pack --lang de` | Sprachpaket zum Teilen, ohne Spieldaten (siehe unten) |
-| `a2t pack-apply <paket> --compare` | Paket auf die eigene Disc anwenden und gegen `a2t build` prüfen |
+| `a2t next --lang de --file ST0010` | batch with source text, context, box limits, glossary hits |
+| `a2t check <batch>` | pixel widths, wrapping, line counts, tags, glossary, characters |
+| `a2t apply <batch> --by codex` | stores the lines without errors (status `draft`) |
+| `a2t fit "Text" --box cf` | how much room is there? |
+| `a2t find "Gnosis" --target` | how has something been translated so far? |
+| `a2t status --files open` | progress, open files |
+| `a2t next --review draft` / `a2t mark reviewed <ids>` | proofreading pass |
+| `a2t glossary list --open` / `glossary set "Term" "Translation" --status fixed` | glossary |
+| `a2t autofill --lang de` | speaker labels from the glossary, lines without words |
+| `a2t budget` | file sizes against the memory slot (0x2D000 per scene) |
+| `a2t build --game ep1 --iso Xenosaga1-DE.iso` | patched disc image (or `--out DIR` for loose files) |
+| `a2t build --game ep1 --src <port-source>` | also write the program texts into the port's C sources |
+| `a2t next --lang de --file c_menu_shop` / `--file umn_mail_0002` | batches for program texts / U.M.N. |
+| `a2t next --lang de --file mv1022` | batch for the burned-in subtitles of one movie |
+| `a2t pack --lang de` | language pack to share, without game data (see below) |
+| `a2t pack-apply <pack> --compare` | apply a pack to your own disc and compare it with `a2t build` |
 
-## Sprachpakete
+## Language packs
 
-Ein Sprachpaket ist die Übersetzung als Daten, die man frei teilen darf: Es enthält
-**keine Spieldaten**. Jeder Spieler baut die übersetzten Dateien selbst aus seiner
-eigenen Disc. Eine neue Sprache braucht keinen Code, nur Übersetzungen, Glossar-Ziele
-und einen Styleguide im Projekt, dann `a2t pack --lang <code>`.
+A language pack is the translation as data that may be shared freely: it contains **no game
+data**. Every player builds the translated files from their own disc. A new language needs
+no code, only translations, glossary targets and a style guide in the project, then
+`a2t pack --lang <code>`.
 
 ```
 work/packs/ep1-de/
-  language.json   Spiel, Disc, Sprache, Autoren, Version; je Datei Größe und CRC32
-                  von Original und Ergebnis
-  strings.json    Programmtexte (Menüs, Items, Kampf) für Ports, die das Programm
-                  kompilieren: Quelldatei + Symbol (oder Funktion) + Offset, Text, Bytes
-  movies.json     übersetzte Filmuntertitel mit Zeit und Box für das Overlay im PC-Port
-                  (nur wenn Filmuntertitel übersetzt wurden)
-  files/…bps      ein BPS-Patch pro geänderter Archivdatei (Skripte, U.M.N., Datentabellen)
-  ps2/…bps        Patches für SLUS und Overlays (für ein PS2-Image, z. B. PCSX2)
+  language.json   game, disc, language, authors, version; size and CRC32 of the original
+                  and the result for every file
+  strings.json    program texts (menus, items, battle) for ports that compile the program:
+                  source file + symbol (or function) + offset, text, bytes
+  movies.json     translated movie subtitles with timing and box, for the PC port's overlay
+                  (only when movie subtitles were translated)
+  files/…bps      one BPS patch per changed archive file (scripts, U.M.N., data tables)
+  ps2/…bps        patches for SLUS and the overlays (for a PS2 image, e.g. for PCSX2)
 ```
 
-- Die Patches kopieren alles, was im Original schon steht, von der Disc des Spielers.
-  Gespeichert sind nur die neuen Texte und die Bytes drumherum, die sich ändern mussten
-  (Längen, Offsets). `a2t pack` prüft das bei jedem Patch und schreibt kein Paket, das
-  einen Lauf von Originalbytes enthält.
-- Selbst gezeichnete Zeichen (das ß) liegen zusätzlich unter `font/` für Ports, die Text
-  selbst zeichnen. Zeichen, die aus einer anderen Disc kommen würden, stehen nur als
-  Anweisung in `language.json` (`font_patches`), ohne Pixel.
-- `a2t pack-apply` ist die Referenz für Launcher: Es prüft die CRCs der Disc-Dateien,
-  wendet die Patches an und schreibt lose Dateien (`--out`) oder ein Image (`--iso`).
-- Für die Disc-Prüfung reicht BPS selbst (CRC32 von Quelle, Ziel und Patch im Patch).
+- The patches copy everything that is already in the original from the player's disc. They
+  store only the new text and the bytes around it that had to change (lengths, offsets).
+  `a2t pack` checks this for every patch and writes no pack that carries a run of original
+  bytes.
+- Glyphs the project drew itself (the German ß) are also stored under `font/`, for ports
+  that draw text themselves. Glyphs that would come from another disc appear only as an
+  instruction in `language.json` (`font_patches`), without pixels.
+- `a2t pack-apply` is the reference for launchers: it checks the CRCs of the disc files,
+  applies the patches and writes loose files (`--out`) or an image (`--iso`).
+- Every pack carries the no-game-data notice in `language.json` and `README.txt`. A project can
+  add its own text to `README.txt` per language (`languages.<lang>.readme` in `a2t.json`,
+  a string or a list of lines), e.g. the same notice in the pack's language.
+- BPS itself is enough to verify the disc (the patch carries the CRC32 of source, target and
+  patch).
 
-## Was Episode I abdeckt
+## What Episode I covers
 
-Sechs Textquellen, jede Einheit trägt ihre Quelle (`src`) und ihr Fenster (`box`):
+Six text sources; every unit carries its source (`src`) and its window (`box`):
 
-- **Skripte** (`evt`, 7.474 Einheiten): Feldgespräche,
-  Zwischensequenz-Untertitel, Skriptmenüs, Sprecher-Labels. Debug-Strings und interne
-  Bezeichner werden automatisch ausgefiltert.
-  EUC-Steuerkreuz- und Tastensymbole bleiben als Unicode im Text und werden im Spiel als
-  EUC geschrieben.
-- **Programmtexte** (`cstr`, 2.266 Einheiten): Menüs, Hilfezeilen, Item-/Fähigkeits-/Äthernamen,
-  Kampfmeldungen, Shop, Speichern/Laden, Kartenspiel, Casino. Gefunden über die C-Quellen
-  des Decomps (`games.ep1.decomp` in `a2t.local.json`) und im SLUS/den Overlays der Disc
-  lokalisiert (11 doppeldeutige Texte bleiben vorerst außen vor). Harte Grenze ist die feste Arraygröße (`max_bytes`, Umlaute kosten 3 Byte). Menü-Beschriftungen im Sprite-Tag-Font (94 Einheiten, Box `tag`, Liste in `a2t/games/xenosaga/tagfont.json`, im Decomp bis `PrintTagFont` verfolgt) können nur A–Z, a–z, 0–9 und `: / . -`.
-  Gebaut wird in place ins ISO und mit `a2t build --src <Quellbaum>` in die C-Quellen des
-  Ports (gleiche Arraygrößen, also gleiches Layout).
-- **U.M.N.** (`umn`, 1.798 Einheiten): Mails und Datenbankseiten (Betreff, Absender,
-  Titel, Absätze, ohne automatischen Umbruch), die Header-Listen werden automatisch
-  nachgezogen, die Datenbankliste wird nach den übersetzten Titeln neu sortiert
-  (`db_fileno.txt`, Buchstabenleiste A–Z wie im Original), die Manzai-Dialoge (`event00–18.txt`) und die Plug-in-Texte. Bilder in
-  den Seiten werden beim Längerwerden verschoben.
-- **Kampfskripte** (`think`, 420 Einheiten): sichtbare `MSG`-Befehle der Kampf-KI,
-  darunter das Tutorial und Ansagen im Kampf. Die Meldungen nutzen font1, Zeilenumbrüche
-  sowie `{1E..}` für Icons und `{1F}` für Seitenwechsel. Längere Texte werden per
-  VM-Sprung ausgelagert, ohne vorhandene Code- und Tabellenadressen zu verschieben.
-  Das Limit pro Skript ist `0x4000` Byte. Liegt die Karte in einem `scene\\cf*.a`-Archiv,
-  lädt das Spiel die Kopie daraus. Der Build ändert deshalb auch die ungepackten
-  Einträge der betroffenen Szenenarchive und führt deren Endoffset-Tabelle nach.
-- **Datentabellen** (`dat`, 518 Einheiten): `evtitem.dat` (118, je zwei Zeichenketten
-  in 128 Byte), `mapex.bin` (60, drei Blöcke mit festen Startoffsets),
-  `CASINO.res` (66, feste Felder mit 40, 80 oder 28 Byte inklusive NUL) und
-  `card.dat` (274, Namen und Kartentexte mit 32-Bit-Offsets in einen Textpool).
-  Feste Bytebudgets prüft `a2t check`, gemeinsame Block- und Dateibudgets
-  `a2t budget` und der Build. Karten verwenden eigene Escape-Zeichen auf der Disc,
-  die im Katalog als normale Satzzeichen und Zeilenumbrüche erscheinen.
-- **Eingebrannte Filmuntertitel** (`movie`): aus der lokalen, korrekturgelesenen
-  `work/ep1/movies/subs.json`. Fehlt sie, überspringt `a2t extract ep1` diese
-  Quelle. Gleicher Text im selben Film wird einmal übersetzt. Im Batch steht unter
-  `duration_seconds` die kürzeste Einblenddauer aller Vorkommen. Der PC-Port
-  zentriert die Zeilen mit `font1`, ohne sie automatisch umzubrechen. Höchstens
-  zwei Zeilen à 480 px verwenden. Nach Änderungen an `subs.json` den Katalog vor
-  dem Packen neu extrahieren, damit die Vorkommensindizes wieder stimmen.
-  Diese Übersetzungen ändern keine Videodaten im PS2-Image.
-- **ß:** selbst gezeichnet (`xenosaga-translations/glyphs/`, je eine Datei für die dünne und die
-  kursive Schrift, als Text: 24 Zeilen à 20 Pixel in vier Grautönen), in die freie Zelle `#1F`.
-  Eigene Pixel, darf ins Sprachpaket. Andere Sprachen bringen ihre fehlenden Zeichen genauso mit.
-- **Deutsche Anführungszeichen „ “, ‚ ‘, …** sind im Original-Font vorhanden.
-- **Noch nicht:** Grafiken mit Text (Titelbild, Menügrafiken, Kampf-HUD).
-- **ISO-Patch:** Dateien, die wachsen, werden ans Image-Ende gehängt und das
-  Archivverzeichnis umgebogen. Mit dem eigenen Leser (gleiche Logik wie Spiel und Launcher)
-  geprüft; im Port und in PCSX2 noch nicht im Spiel getestet. SLUS und Overlays werden in
-  place gepatcht (Größe bleibt gleich).
-- `--strip-debug` beim Bauen leert reine Debug-Strings und schafft so Platz in knappen
-  Skriptdateien (z. B. SCE03003D: 12,5 KB → 20,5 KB frei).
+- **Scripts** (`evt`, 7,474 units): field dialogue, cutscene subtitles, script menus,
+  speaker labels. Debug strings and internal identifiers are filtered out automatically.
+  D-pad and button symbols (EUC) stay in the text as Unicode and are written back as EUC.
+- **Program texts** (`cstr`, 2,266 units): menus, help lines, item, skill and ether names,
+  battle messages, shop, save/load, card game, casino. Found through the decomp's C sources
+  (`games.ep1.decomp` in `a2t.local.json`) and located in the SLUS and the overlays on the
+  disc (11 ambiguous texts are left out for now). The hard limit is the fixed array size
+  (`max_bytes`; umlauts take 3 bytes). Menu labels in the sprite tag font (94 units, box
+  `tag`, listed in `a2t/games/xenosaga/tagfont.json`, traced in the decomp down to
+  `PrintTagFont`) can only show A–Z, a–z, 0–9 and `: / . -`.
+  They are built in place into the disc image, and with `a2t build --src <source tree>` into
+  the port's C sources (same array sizes, so the same layout).
+- **U.M.N.** (`umn`, 1,798 units): mails and database pages (subject, sender, title,
+  paragraphs, no automatic wrapping). The header lists are updated automatically, the
+  database list is re-sorted by the translated titles (`db_fileno.txt`, with the A–Z letter
+  bar as in the original), plus the manzai dialogues (`event00–18.txt`) and the plug-in
+  texts. Pictures in the pages move down when the text gets longer.
+- **Battle scripts** (`think`, 420 units): the visible `MSG` commands of the battle AI,
+  including the tutorial and announcements in battle. The messages use font1, line breaks,
+  `{1E..}` for icons and `{1F}` for page breaks. Longer texts are moved out with a VM jump,
+  without shifting existing code or table addresses. The limit is `0x4000` bytes per script.
+  When the map lies in a `scene\\cf*.a` archive, the game loads the copy from there, so the
+  build also changes the unpacked entries of those scene archives and updates their end
+  offset table.
+- **Data tables** (`dat`, 518 units): `evtitem.dat` (118, two strings each in 128 bytes),
+  `mapex.bin` (60, three blocks with fixed start offsets), `CASINO.res` (66, fixed fields of
+  40, 80 or 28 bytes including NUL) and `card.dat` (274, names and card texts with 32-bit
+  offsets into a text pool). `a2t check` checks fixed byte budgets, `a2t budget` and the
+  build check shared block and file budgets. Cards use their own escape characters on the
+  disc; in the catalog they appear as ordinary punctuation and line breaks.
+- **Burned-in movie subtitles** (`movie`): from the local, proofread
+  `work/ep1/movies/subs.json`. Without it, `a2t extract ep1` skips this source. The same text
+  in the same movie is translated once. `duration_seconds` in the batch is the shortest
+  display time of all occurrences. The PC port centers the lines in `font1` and does not wrap
+  them: use at most two lines of 480 px. After changing `subs.json`, extract the catalog
+  again before packing so that the occurrence indices match. These translations do not
+  change any video data in the PS2 image.
+- **ß:** drawn by the project (`xenosaga-translations/glyphs/`, one file each for the thin and
+  the italic font, as text: 24 rows of 20 pixels in four grey levels), placed into the free
+  cell `#1F`. Our own pixels, so it may go into the language pack. Other languages bring
+  their missing characters the same way.
+- **German quotation marks „ “, ‚ ‘, …** are in the original font.
+- **Not yet:** graphics with text (title screen, menu graphics, battle HUD).
+- **Disc image patch:** files that grow are appended to the end of the image and the archive
+  directory is pointed to them. Checked with our own reader (the same logic as the game and
+  the launcher); not yet tested in game in the port or in PCSX2. SLUS and the overlays are
+  patched in place (their size stays the same).
+- `--strip-debug` empties pure debug strings when building and so frees room in tight script
+  files (e.g. SCE03003D: 12.5 KB → 20.5 KB free).
 
-## Lizenz
+## License
 
-agent2translate steht unter der **GNU General Public License v3.0 oder später**
-(`GPL-3.0-or-later`, siehe `LICENSE`), wie die PC-Ports. Das gilt für das Werkzeug, nicht für
-Spiele oder deren Daten: Xenosaga, sein Text und seine Marken gehören ihren Rechteinhabern,
-und nichts davon ist in diesem Repository.
+agent2translate is licensed under the **GNU General Public License v3.0 or later**
+(`GPL-3.0-or-later`, see `LICENSE`), like the PC ports. This covers the tool, not games or
+their data: Xenosaga, its text and its trademarks belong to their owners, and none of it is
+in this repository.
